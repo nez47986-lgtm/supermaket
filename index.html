@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MP POS SYSTEM PRO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="loginPage" class="page active">
+  <h2>🔐 เข้าสู่ระบบ</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button id="loginBtn">เข้าสู่ระบบ</button>
+</div>
+
+<!-- ================= ADMIN PAGE ================= -->
+<div id="adminPage" class="page">
+  <h2>👨‍💼 ระบบหลังบ้าน (Admin)</h2>
+
+  <input type="text" id="productName" placeholder="ชื่อสินค้า">
+  <input type="number" id="productPrice" placeholder="ราคา">
+  <button id="addProductBtn">เพิ่มสินค้า</button>
+
+  <h3>สินค้าในระบบ</h3>
+  <ul id="productList"></ul>
+
+  <button onclick="logout()">ออกจากระบบ</button>
+</div>
+
+<!-- ================= CASHIER PAGE ================= -->
+<div id="cashierPage" class="page">
+  <h2>🧾 หน้าแคชเชียร์</h2>
+
+  <!-- แสดงสินค้า -->
+  <div id="shopProducts" class="products"></div>
+
+  <!-- ตะกร้า -->
+  <h3>ตะกร้า</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>สินค้า</th>
+        <th>ราคา</th>
+        <th>ลบ</th>
+      </tr>
+    </thead>
+    <tbody id="cart"></tbody>
+  </table>
+
+  <h3>รวมทั้งหมด: <span id="total">0</span> บาท</h3>
+
+  <hr>
+
+  <!-- ระบบชำระเงิน -->
+  <h3>💳 วิธีชำระเงิน</h3>
+  <select id="paymentMethod">
+    <option value="cash">เงินสด</option>
+    <option value="qr">QR Code</option>
+    <option value="transfer">โอนเงิน</option>
+  </select>
+
+  <div id="cashSection">
+    <input type="number" id="receiveMoney" placeholder="จำนวนเงินที่รับมา">
+
+    <div class="quick-money">
+      <button onclick="quickMoney(20)">20</button>
+      <button onclick="quickMoney(50)">50</button>
+      <button onclick="quickMoney(100)">100</button>
+      <button onclick="quickMoney(500)">500</button>
+      <button onclick="quickMoney(1000)">1000</button>
+    </div>
+  </div>
+
+  <button onclick="processPayment()">ยืนยันการชำระเงิน</button>
+
+  <!-- ใบเสร็จ -->
+  <div id="receipt"></div>
+
+  <button onclick="logout()">ออกจากระบบ</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
